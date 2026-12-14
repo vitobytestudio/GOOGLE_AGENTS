@@ -1,0 +1,6 @@
+{
+  "name": "VITO BYTE STUDIO",
+  "description": "Autonomous Multi-Agent AI Coding Platform with 3D Cybernetic Core, BYOI Cloudflare & GitHub deployment, and Local Self-Hosted Export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

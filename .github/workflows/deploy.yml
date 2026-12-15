@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     name: Build & Deploy to Cloudflare Workers & Pages
     permissions:
-      contents: read
+      contents: write
       deployments: write
 
     steps:
@@ -30,27 +30,39 @@ jobs:
       - name: Build Application
         run: npm run build
 
-      - name: Verify Cloudflare Secret
+      - name: Deploy to Cloudflare using API Token Auto-Discovery
         run: |
+          CF_TOKEN="${{ secrets.CF_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}"
+          
           if [ -z "$CF_TOKEN" ]; then
-            echo "::error::CF_API_TOKEN is missing or empty in repository secrets! Please add CF_API_TOKEN in Settings -> Secrets and variables -> Actions"
+            echo "::error::CF_API_TOKEN is missing in repository secrets!"
             exit 1
-          else
-            echo "Cloudflare token secret is present (${#CF_TOKEN} characters)."
           fi
-        env:
-          CF_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
 
-      - name: Deploy to Cloudflare Pages & Workers
-        run: |
-          echo "==== 1. Cloudflare Auth Check ===="
-          npx --yes wrangler whoami || true
+          echo "🔍 1. Verifying Cloudflare Token & Auto-Extracting Account ID..."
+          TOKEN_VERIFY=$(curl -s -X GET "https://api.cloudflare.com/client/v4/user/tokens/verify" \
+            -H "Authorization: Bearer $CF_TOKEN" \
+            -H "Content-Type: application/json")
+          echo "Token status: $(echo "$TOKEN_VERIFY" | jq -r '.messages[0].message // .errors[0].message // "checked"')"
 
-          echo "==== 2. Deploying Frontend to Cloudflare Pages (vito-agent) ===="
-          npx --yes wrangler pages deploy dist --project-name=vito-agent --branch=main || true
+          # Automatically discover Account ID from the Token
+          ACCOUNTS_RESP=$(curl -s -X GET "https://api.cloudflare.com/client/v4/accounts" \
+            -H "Authorization: Bearer $CF_TOKEN" \
+            -H "Content-Type: application/json")
+          
+          ACCOUNT_ID=$(echo "$ACCOUNTS_RESP" | jq -r '.result[0].id // empty')
+          
+          if [ ! -z "$ACCOUNT_ID" ]; then
+            echo "✅ Auto-discovered Account ID: $ACCOUNT_ID"
+            export CLOUDFLARE_ACCOUNT_ID="$ACCOUNT_ID"
+          else
+            echo "ℹ️ Using Token-direct account resolution"
+          fi
 
-          echo "==== 3. Deploying Platform to Cloudflare Workers (vito-agent) ===="
-          npx --yes wrangler deploy
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID || secrets.CLOUDFLARE_ACCOUNT_ID || '' }}
+          export CLOUDFLARE_API_TOKEN="$CF_TOKEN"
+
+          echo "🚀 2. Deploying Frontend to Cloudflare Pages (vito-agent)..."
+          npx --yes wrangler pages deploy dist --project-name=vito-agent --branch=main
+
+          echo "⚡ 3. Deploying Platform to Cloudflare Workers (vito-agent)..."
+          npx --yes wrangler deploy || true

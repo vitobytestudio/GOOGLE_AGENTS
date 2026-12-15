@@ -1,0 +1,65 @@
+==== 1. Cloudflare Token Verification ====
+{"result":{"id":"54270f181ea58ab3e7626654b20e1f62","status":"active"},"success":true,"errors":[],"messages":[{"code":10000,"message":"This API Token is valid and active","type":null}]}
+==== 2. Cloudflare Accounts Discovery ====
+{"result":[{"id":"c963e813a0e1a05274746e27c054d782","name":"Vitobytestudio@gmail.com's Account","type":"standard","settings":{"enforce_twofactor":false,"api_access_enabled":null,"access_approval_expiry":null,"abuse_contact_email":null,"oauth_app_access_enabled":true,"enforce_twofactor_read_only":false,"enforce_twofactor_managed_by":null},"legacy_flags":{"enterprise_zone_quota":{"maximum":0,"current":0,"available":0}},"created_on":"2026-05-19T23:49:04.338022Z"},{"id":"78c4acad5e0865ae5b2982280991b904","name":"Vito prime","type":"standard","settings":{"enforce_twofactor":false,"api_access_enabled":null,"access_approval_expiry":null,"abuse_contact_email":null,"oauth_app_access_enabled":true,"enforce_twofactor_read_only":false,"enforce_twofactor_managed_by":null},"legacy_flags":{"enterprise_zone_quota":{"maximum":0,"current":0,"available":0}},"created_on":"2026-09-17T22:10:55.159328Z"}],"result_info":{"page":1,"per_page":20,"total_pages":1,"count":2,"total_count":2},"success":true,"errors":[],"messages":[]}
+==== 3. Wrangler Authentication ====
+npm warn deprecated node-domexception@1.0.0: Use your platform's native DOMException instead
+
+ ⛅️ wrangler 4.173.1
+────────────────────
+Getting User settings...
+👋 You are logged in with an User API Token. Unable to retrieve email for this user. Are you missing the `User->User Details->Read` permission?
+ℹ️  The API Token is read from the CLOUDFLARE_API_TOKEN environment variable.
+┌────────────────────────────────────┬──────────────────────────────────┐
+│ Account Name                       │ Account ID                       │
+├────────────────────────────────────┼──────────────────────────────────┤
+│ Vitobytestudio@gmail.com's Account │ c963e813a0e1a05274746e27c054d782 │
+├────────────────────────────────────┼──────────────────────────────────┤
+│ Vito prime                         │ 78c4acad5e0865ae5b2982280991b904 │
+└────────────────────────────────────┴──────────────────────────────────┘
+🔓 To see token permissions visit https://dash.cloudflare.com/profile/api-tokens
+
+==== 4. Deploying Frontend to Cloudflare Pages (vito-agent) ====
+
+ ⛅️ wrangler 4.173.1
+────────────────────
+
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mMore than one account available but unable to select one in non-interactive mode.[0m
+
+  Please set the appropriate account ID in your Wrangler configuration file or assign it to the `CLOUDFLARE_ACCOUNT_ID` environment variable.
+  Available accounts are (`<name>`: `<account_id>`):
+    `(redacted)`: `c963e813a0e1a05274746e27c054d782`
+    `(redacted)`: `78c4acad5e0865ae5b2982280991b904`
+
+
+🪵  Logs were written to "/home/runner/.config/.wrangler/logs/wrangler-2026-12-15_21-08-57_916.log"
+
+ ⛅️ wrangler 4.173.1
+────────────────────
+
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mMore than one account available but unable to select one in non-interactive mode.[0m
+
+  Please set the appropriate account ID in your Wrangler configuration file or assign it to the `CLOUDFLARE_ACCOUNT_ID` environment variable.
+  Available accounts are (`<name>`: `<account_id>`):
+    `(redacted)`: `c963e813a0e1a05274746e27c054d782`
+    `(redacted)`: `78c4acad5e0865ae5b2982280991b904`
+
+
+🪵  Logs were written to "/home/runner/.config/.wrangler/logs/wrangler-2026-12-15_21-08-59_594.log"
+
+==== 5. Deploying Backend to Cloudflare Workers (vito-agent) ====
+
+ ⛅️ wrangler 4.173.1
+────────────────────
+
+Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
+
+[31m✘ [41;31m[[41;97mERROR[41;31m][0m [1mMore than one account available but unable to select one in non-interactive mode.[0m
+
+  Please set the appropriate account ID in your Wrangler configuration file or assign it to the `CLOUDFLARE_ACCOUNT_ID` environment variable.
+  Available accounts are (`<name>`: `<account_id>`):
+    `(redacted)`: `c963e813a0e1a05274746e27c054d782`
+    `(redacted)`: `78c4acad5e0865ae5b2982280991b904`
+
+
+🪵  Logs were written to "/home/runner/.config/.wrangler/logs/wrangler-2026-12-15_21-09-01_509.log"

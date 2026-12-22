@@ -7,8 +7,8 @@ export const OFFICIAL_PHONE_RAW = '0777845635';
 export const OFFICIAL_PHONE_DISPLAY = '0777 84 56 35';
 export const OFFICIAL_TEL_HREF = 'tel:+213777845635';
 export const OFFICIAL_WA_HREF = 'https://wa.me/213777845635';
-export const OFFICIAL_IG_HANDLE = '@vitobytestudio';
-export const OFFICIAL_IG_HREF = 'https://www.instagram.com/vitobytestudio/';
+export const OFFICIAL_IG_HANDLE = '@vito_byte_studio';
+export const OFFICIAL_IG_HREF = 'https://www.instagram.com/vito_byte_studio/';
 
 export const COMMERCE_MODULES: CommerceModule[] = [
   {

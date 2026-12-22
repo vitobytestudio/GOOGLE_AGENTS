@@ -183,9 +183,9 @@ const translations: Record<Language, Record<string, string>> = {
     'about.kicker': '04. من نحن والتواصل المباشر',
     'about.title': 'من تطوير فريق AS2 في شركة VITO BYTE STUDIO',
     'about.story':
-      'بإدارة الأستاذ محمد زين الدين عمارة، تركز شركة VITO BYTE STUDIO على بناء أنظمة تجارية عملية تمنح التاجر السيطرة الكاملة وراحة البال. وقد طوّر فريق AS2 منصة سيّر لتجمع بين العمل المحلي لمدة 3 أيام والمزامنة السحابية ووكيل الذكاء الاصطناعي الآمن.',
+      'بإدارة الشاب محمد زين الدين عمارة، تركز شركة VITO BYTE STUDIO على بناء أنظمة تجارية عملية تمنح التاجر السيطرة الكاملة وراحة البال. وقد طوّر فريق AS2 منصة سيّر لتجمع بين العمل المحلي لمدة 3 أيام والمزامنة السحابية ووكيل الذكاء الاصطناعي الآمن.',
     'about.directorLabel': 'المدير العام',
-    'about.directorName': 'محمد زين الدين عمارة',
+    'about.directorName': 'الشاب محمد زين الدين عمارة',
     'about.teamLabel': 'الفريق المطوّر للمنصة',
     'about.teamName': 'فريق AS2 · VITO BYTE STUDIO',
     'about.targetLabel': 'الفئة المستهدفة',
@@ -219,7 +219,7 @@ const translations: Record<Language, Record<string, string>> = {
     'cmd.noResults': 'لا توجد نتائج مطابقة.',
     'cmd.esc': 'ESC للإغلاق',
 
-    'footer.note': 'منصة سيّر من تطوير فريق AS2 · VITO BYTE STUDIO · بإدارة محمد زين الدين عمارة',
+    'footer.note': 'منصة سيّر من تطوير فريق AS2 · VITO BYTE STUDIO · بإدارة الشاب محمد زين الدين عمارة',
   },
 };
 

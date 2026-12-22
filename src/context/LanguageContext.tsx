@@ -22,7 +22,7 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.desc':
       'Sayyer brings inventory, sales, purchases, invoices, and daily/monthly analytics into one place. Work offline locally for 3 days, sync to the cloud remotely, and let our dialect-fluent AI agent record approved operations—250 daily messages with sensitive data strictly isolated.',
     'hero.cta.primary': 'Try Sayyer Free Until Jan 10',
-    'hero.cta.secondary': 'Test AI Agent',
+    'hero.cta.secondary': 'Watch AI Showcase',
     'hero.offerLine': 'Year-End Offer · Unlimited full access to Sayyer Dashboard free until Jan 10',
 
     'three.label': 'System Architecture',
@@ -44,22 +44,20 @@ const translations: Record<Language, Record<string, string>> = {
     'modules.desc':
       'Designed specifically for wholesale merchants, warehouses, and distributors across every product category—built by the AS2 Team at VITO BYTE STUDIO.',
 
-    'ai.kicker': '02. Interactive AI Operations Agent & Security Guardrail',
+    'ai.kicker': '02. Hands-Free AI Operations & Security Showcase',
     'ai.title': 'Speak Your Language. Confirm Explicitly. Keep Sensitive Data Isolated.',
     'ai.desc':
-      'Test real merchant scenarios below—including a natural voice dialect invoice, monthly comparison, and a live probe showing how sensitive owner records stay locked away from the AI.',
+      'Watch how Sayyer’s AI agent parses voice dialect requests, enforces explicit merchant confirmation, and isolates sensitive records. Live voice & text agent access opens once you register and claim your workspace.',
     'ai.quotaLabel': 'Daily Renewable Quota',
-    'ai.quotaReset': 'Reset Counter',
-    'ai.runBtn': 'Run Agent Preview',
-    'ai.approveBtn': 'Explicitly Confirm & Record',
-    'ai.cancelBtn': 'Cancel Draft',
-    'ai.customPh': 'Type a custom order or test prompt (e.g. Record 20 boxes for Amine)...',
-    'ai.customSend': 'Test Prompt',
-    'ai.voiceBadge': 'Voice Message',
+    'ai.voiceBadge': 'Voice Waveform',
     'ai.blockedStatus': 'ISOLATION SHIELD ACTIVE',
     'ai.awaitingStatus': 'EXPLICIT APPROVAL REQUIRED',
     'ai.confirmedStatus': 'CONFIRMED & LOGGED',
     'ai.safeStatus': 'SAFE ANALYTICAL READ',
+    'ai.liveGateTitle': 'Want to Speak With the Real AI Agent?',
+    'ai.liveGateDesc':
+      'Live voice and text AI conversations are unlocked inside Sayyer Dashboard right after you sign up and claim your dedicated workspace—with 250 daily messages free until January 10.',
+    'ai.liveGateCta': 'Register & Claim Your Workspace Now',
 
     'proof.kicker': '03. Proven Merchant Advantage',
     'proof.title': 'Resilience When Offline, Clarity When Remote, Control at Every Step',
@@ -128,7 +126,7 @@ const translations: Record<Language, Record<string, string>> = {
     'hero.desc':
       'منصة سيّر من تطوير فريق AS2 في VITO BYTE STUDIO تجمع مخزونك ومبيعاتك ومشترياتك وفواتيرك وتحليلاتك اليومية والشهرية في مكان واحد. تعمل محلياً 3 أيام وسحابياً عن بُعد، مع وكيل ذكاء اصطناعي يفهم رسائلك الصوتية بلغتك ويمنحك 250 رسالة يومياً مع عزل تام للبيانات الحساسة.',
     'hero.cta.primary': 'افتح داشبورد سيّر مجاناً حتى 10 جانفي',
-    'hero.cta.secondary': 'جرّب الوكيل الذكي',
+    'hero.cta.secondary': 'شاهد محاكاة الوكيل الذكي',
     'hero.offerLine': 'عرض نهاية السنة · وصول كامل بلا حدود إلى لوحة تحكم سيّر مجاناً إلى غاية 10 جانفي',
 
     'three.label': 'الهيكل التفاعلي للمنصة',
@@ -150,22 +148,20 @@ const translations: Record<Language, Record<string, string>> = {
     'modules.desc':
       'كل ما يحتاجه تاجر الجملة وصاحب المستودع والموزّع لمتابعة البضائع والفواتير يومياً وشهرياً براحة بال كاملة ودون تعقيد.',
 
-    'ai.kicker': '02. عرض حي تفاعلي للوكيل الذكي وحدود الأمان',
-    'ai.title': 'أرسل رسالة صوتية بلغتك. أكّد العملية بصراحة. واحفظ بياناتك الحساسة معزولة.',
+    'ai.kicker': '02. محاكاة بصرية للوكيل الذكي وحدود الأمان (عرض تلقائي)',
+    'ai.title': 'رسالة صوتية بلغتك، تأكيد صريح، وعزل تام لبياناتك الحساسة.',
     'ai.desc':
-      'اختبر بنفسك كيف يفهم وكيل سيّر رسالتك الصوتية أو النصية، ويجهّز الفواتير دون تسجيل أي شيء إلا بعد طلب صريح منك، مع عزل صارم للبيانات المتقدمة والحساسة و250 رسالة تتجدد يومياً.',
+      'شاهد دون لمس كيف يستوعب وكيل سيّر طلباتك الصوتية والنصية ويلتزم بالتأكيد الصريح وبوابات العزل. التحدث وتجريب الوكيل الحقيقي متاح مباشرة بعد التسجيل في المنصة وأخذ مساحتك الخاصة.',
     'ai.quotaLabel': 'الرصيد اليومي المتجدد',
-    'ai.quotaReset': 'تحديث الرصيد',
-    'ai.runBtn': 'تشغيل المعاينة',
-    'ai.approveBtn': 'تأكيد صريح وتسجيل العملية',
-    'ai.cancelBtn': 'إلغاء المسودة',
-    'ai.customPh': 'اكتب أمراً تجريبياً (مثال: سجل فاتورة 20 كرتون لعميل...) أو اختبر طلب بيانات حساسة',
-    'ai.customSend': 'اختبار الأمر',
-    'ai.voiceBadge': 'رسالة صوتية',
+    'ai.voiceBadge': 'موجة صوتية',
     'ai.blockedStatus': 'حاجز العزل مفعّل · محجوب',
-    'ai.awaitingStatus': 'بانتظار تأكيدك الصريح',
+    'ai.awaitingStatus': 'بانتظار التأكيد الصريح',
     'ai.confirmedStatus': 'تم الاعتماد والتسجيل',
     'ai.safeStatus': 'قراءة تحليلية آمنة',
+    'ai.liveGateTitle': 'هل تريد التحدث وتجريب الوكيل الذكي الحقيقي؟',
+    'ai.liveGateDesc':
+      'التجربة الفعلية الكاملة بالصوت والكتابة متاحة لك داخل المنصة مباشرة بعد التسجيل وأخذ مساحتك الخاصة، مع 250 رسالة تتجدد يومياً مجاناً حتى 10 جانفي.',
+    'ai.liveGateCta': 'سجّل في المنصة وخذ مساحتك لتجربة الوكيل',
 
     'proof.kicker': '03. الأثر التشغيلي والأمان',
     'proof.title': 'استمرارية محلية لـ 3 أيام ومراقبة سحابية عن بُعد في أي وقت',

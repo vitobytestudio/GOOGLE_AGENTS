@@ -98,10 +98,10 @@ export const KineticFlowDiagram: React.FC<KineticFlowDiagramProps> = ({
   ];
 
   return (
-    <SpotlightGlassCard strong className="p-5 sm:p-7 border-white/[0.14]">
-      <div className="space-y-6">
+    <SpotlightGlassCard strong className="p-4 sm:p-6 lg:p-7 border-white/[0.14]">
+      <div className="space-y-5 sm:space-y-6">
         {/* Top Interactive Mode Switcher */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
           <div className="space-y-0.5">
             <span className="text-[11px] font-mono text-[#FF6B00] block">
               {isRTL ? 'مخطط تدفق البيانات الحي' : 'Live Architecture Flow'}
@@ -113,7 +113,7 @@ export const KineticFlowDiagram: React.FC<KineticFlowDiagramProps> = ({
             </h3>
           </div>
 
-          <div className="flex items-center gap-1 p-1 rounded-xl bg-black/50 border border-white/[0.1] overflow-x-auto max-w-full">
+          <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-black/50 border border-white/[0.1] w-full sm:w-fit">
             {modes.map((m) => {
               const active = flowMode === m.id;
               return (
@@ -121,7 +121,7 @@ export const KineticFlowDiagram: React.FC<KineticFlowDiagramProps> = ({
                   key={m.id}
                   type="button"
                   onClick={() => handleModeChange(m.id)}
-                  className={`relative px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  className={`relative flex-1 sm:flex-initial text-center px-3 py-1.5 rounded-lg text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
                     active ? 'text-black font-semibold' : 'text-zinc-300 hover:text-white'
                   }`}
                 >

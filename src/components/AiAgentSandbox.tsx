@@ -51,8 +51,8 @@ export const AiAgentSandbox: React.FC = () => {
   const currentRequiresConfirm = activeScenario.requiresConfirmation;
 
   return (
-    <section id="ai-agent" className="scroll-mt-16 py-24">
-      <div className="max-w-7xl mx-auto px-6 space-y-8">
+    <section id="ai-agent" className="scroll-mt-16 py-16 sm:py-24">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 space-y-6 sm:space-y-8">
         {/* Header Row with Passive Quota Showcase */}
         <motion.div
           initial={{ opacity: 0.01, y: 14 }}
@@ -98,7 +98,7 @@ export const AiAgentSandbox: React.FC = () => {
             return (
               <div
                 key={scenario.id}
-                className={`relative px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 min-h-[38px] inline-flex items-center gap-2 transition-colors ${
+                className={`relative px-3 sm:px-3.5 py-2 rounded-lg text-xs font-medium sm:whitespace-nowrap shrink-0 min-h-[38px] inline-flex items-center gap-2 transition-colors ${
                   active ? 'text-black font-semibold' : 'text-zinc-400'
                 }`}
               >
@@ -346,7 +346,7 @@ export const AiAgentSandbox: React.FC = () => {
               href={SAYYER_DASHBOARD_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3.5 rounded-xl bg-[#FF6B00] hover:bg-[#FF8533] text-black font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 shadow-[0_10px_28px_rgba(255,107,0,0.3)]"
+              className="w-full md:w-auto px-5 sm:px-6 py-3.5 rounded-xl bg-[#FF6B00] hover:bg-[#FF8533] text-black font-semibold text-sm transition-colors inline-flex items-center justify-center gap-2 text-center whitespace-normal sm:whitespace-nowrap shrink-0 shadow-[0_10px_28px_rgba(255,107,0,0.3)]"
             >
               <span>{t('ai.liveGateCta')}</span>
               <ArrowCta className="w-4 h-4 shrink-0" />

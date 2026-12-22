@@ -15,12 +15,14 @@
     scroll-behavior: smooth;
     background-color: #08090D;
     color: #FFFFFF;
+    overflow-x: clip;
   }
 
   body {
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     background-color: #08090D;
     color: #FFFFFF;
+    overflow-x: clip;
   }
 
   [dir="rtl"],

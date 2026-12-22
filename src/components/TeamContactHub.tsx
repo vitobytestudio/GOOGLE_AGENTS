@@ -20,11 +20,13 @@ import {
   AlertCircle,
   CheckCircle2,
   ArrowUpRight,
+  ArrowUpLeft,
   Instagram,
 } from 'lucide-react';
 
 export const TeamContactHub: React.FC = () => {
   const { t, isRTL } = useLanguage();
+  const ArrowCta = isRTL ? ArrowUpLeft : ArrowUpRight;
   const [copied, setCopied] = useState(false);
   const [logoError, setLogoError] = useState(false);
 
@@ -62,7 +64,7 @@ export const TeamContactHub: React.FC = () => {
   )}`;
 
   return (
-    <div className="py-24 max-w-7xl mx-auto px-6 space-y-20">
+    <div className="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 space-y-14 sm:space-y-20">
       {/* Year-End Free Dashboard Offer Banner */}
       <motion.section
         initial={{ opacity: 0.01, y: 16 }}
@@ -72,9 +74,9 @@ export const TeamContactHub: React.FC = () => {
       >
         <SpotlightGlassCard
           strong
-          className="p-7 sm:p-10 border-[#FF6B00]/45 shadow-[0_30px_90px_-20px_rgba(255,107,0,0.22)]"
+          className="p-5 sm:p-8 lg:p-10 border-[#FF6B00]/45 shadow-[0_30px_90px_-20px_rgba(255,107,0,0.22)]"
         >
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
             <div className="max-w-2xl space-y-3">
               <p className="text-xs font-mono tracking-wide text-[#FF6B00]">
                 {t('offer.kicker')}
@@ -87,15 +89,15 @@ export const TeamContactHub: React.FC = () => {
               </p>
             </div>
 
-            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
+            <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0 w-full lg:w-auto">
               <a
                 href={SAYYER_DASHBOARD_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3.5 rounded-xl bg-[#FF6B00] hover:bg-[#FF8533] text-black font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 shadow-[0_12px_32px_-8px_rgba(255,107,0,0.65)]"
+                className="w-full sm:w-auto px-5 sm:px-6 py-3.5 rounded-xl bg-[#FF6B00] hover:bg-[#FF8533] text-black font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 text-center whitespace-normal sm:whitespace-nowrap shrink-0 shadow-[0_12px_32px_-8px_rgba(255,107,0,0.65)]"
               >
                 <span>{t('offer.cta')}</span>
-                <ArrowUpRight className="w-4 h-4" />
+                <ArrowCta className="w-4 h-4 shrink-0" />
               </a>
 
               <a
@@ -273,7 +275,7 @@ export const TeamContactHub: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       dir="ltr"
-                      className="block text-xl font-bold font-mono text-white hover:text-[#FF6B00] transition-colors"
+                      className="block text-lg sm:text-xl font-bold font-mono text-white hover:text-[#FF6B00] transition-colors break-all sm:break-normal"
                     >
                       {OFFICIAL_IG_HANDLE}
                     </a>
@@ -286,7 +288,7 @@ export const TeamContactHub: React.FC = () => {
                     >
                       <Instagram className="w-3.5 h-3.5 text-[#FF6B00]" />
                       <span>{t('contact.visitIg')}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      <ArrowCta className="w-3.5 h-3.5" />
                     </a>
                   </div>
                 </div>
@@ -295,7 +297,7 @@ export const TeamContactHub: React.FC = () => {
           </div>
 
           {/* Right/End Column: Direct WhatsApp Inquiry Composer */}
-          <SpotlightGlassCard className="lg:col-span-5 p-7">
+          <SpotlightGlassCard className="lg:col-span-5 p-5 sm:p-7">
             <AnimatePresence mode="wait">
               {!submitted ? (
                 <motion.form

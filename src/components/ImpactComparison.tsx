@@ -32,7 +32,7 @@ export const ImpactComparison: React.FC = () => {
   return (
     <section
       id="why-sayyer"
-      className="scroll-mt-16 relative py-28 bg-[#F4F5F8] text-[#111216] overflow-hidden"
+      className="scroll-mt-16 relative py-16 sm:py-24 lg:py-28 bg-[#F4F5F8] text-[#111216] overflow-hidden"
     >
       {/* Comfortable Eye-Friendly Ambient Lighting */}
       <div
@@ -40,7 +40,7 @@ export const ImpactComparison: React.FC = () => {
         className="pointer-events-none absolute -top-24 left-1/3 w-[560px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(255,107,0,0.09)_0%,transparent_70%)] blur-3xl"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 space-y-14">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-14">
         {/* Section Header + Spring-Animated Mode Toggle */}
         <motion.div
           initial={{ opacity: 0.01, y: 14 }}
@@ -58,11 +58,11 @@ export const ImpactComparison: React.FC = () => {
             </h2>
           </div>
 
-          <div className="inline-flex items-center gap-1 p-1.5 rounded-xl bg-white/95 border border-zinc-200/80 shadow-sm w-fit shrink-0">
+          <div className="inline-flex items-center gap-1 p-1.5 rounded-xl bg-white/95 border border-zinc-200/80 shadow-sm w-full sm:w-fit shrink-0">
             <button
               type="button"
               onClick={() => setViewMode('both')}
-              className={`relative px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+              className={`relative flex-1 sm:flex-initial text-center px-3 sm:px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 viewMode === 'both' ? 'text-black' : 'text-zinc-600 hover:text-black'
               }`}
             >
@@ -81,7 +81,7 @@ export const ImpactComparison: React.FC = () => {
             <button
               type="button"
               onClick={() => setViewMode('sayyer')}
-              className={`relative px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+              className={`relative flex-1 sm:flex-initial text-center px-3 sm:px-4 py-2 rounded-lg text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
                 viewMode === 'sayyer' ? 'text-black' : 'text-zinc-600 hover:text-black'
               }`}
             >

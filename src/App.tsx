@@ -17,10 +17,11 @@ import {
   OFFICIAL_IG_HREF,
 } from './data/sayyerData';
 import { CommerceNodeFocus } from './types';
-import { ArrowUpRight, Mic } from 'lucide-react';
+import { ArrowUpRight, ArrowUpLeft, Mic } from 'lucide-react';
 
 function SayyerShowcase() {
-  const { t } = useLanguage();
+  const { t, isRTL } = useLanguage();
+  const ArrowCta = isRTL ? ArrowUpLeft : ArrowUpRight;
   const [activeFocus, setActiveFocus] = useState<CommerceNodeFocus>('overview');
   const [isCommandOpen, setIsCommandOpen] = useState(false);
 
@@ -44,9 +45,9 @@ function SayyerShowcase() {
 
       <main className="relative z-10 flex-1 w-full">
         {/* Band 1 (Dark Atmospheric): Hero + Kinetic Warehouse-Cloud-Voice AI Flow Diagram */}
-        <section className="max-w-7xl mx-auto px-6 pt-14 pb-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            <div className="lg:col-span-5 space-y-6">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 lg:pt-16 pb-16 sm:pb-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-5 space-y-5 sm:space-y-6">
               <motion.p
                 initial={{ opacity: 0.01, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -60,7 +61,7 @@ function SayyerShowcase() {
                 initial={{ opacity: 0.01, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.38, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
-                className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.18] text-balance"
+                className="text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.2] sm:leading-[1.18] text-balance"
               >
                 {t('hero.title')}
               </motion.h1>
@@ -78,23 +79,23 @@ function SayyerShowcase() {
                 initial={{ opacity: 0.01, y: 14 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.38, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                className="flex flex-wrap items-center gap-3 pt-2"
+                className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-2"
               >
                 <a
                   href={SAYYER_DASHBOARD_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-5 py-3.5 rounded-xl bg-[#FF6B00] hover:bg-[#FF8533] text-black font-bold text-sm transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 shadow-[0_14px_34px_-8px_rgba(255,107,0,0.6)]"
+                  className="px-5 py-3.5 rounded-xl bg-[#FF6B00] hover:bg-[#FF8533] text-black font-bold text-sm transition-colors inline-flex items-center justify-center gap-2 text-center whitespace-normal sm:whitespace-nowrap shrink-0 shadow-[0_14px_34px_-8px_rgba(255,107,0,0.6)]"
                 >
                   <span>{t('hero.cta.primary')}</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <ArrowCta className="w-4 h-4 shrink-0" />
                 </a>
 
                 <a
                   href="#ai-agent"
-                  className="glass-dark px-4 py-3.5 rounded-xl border border-white/15 hover:border-white/30 text-sm font-medium text-zinc-100 hover:text-white transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0"
+                  className="glass-dark px-4 py-3.5 rounded-xl border border-white/15 hover:border-white/30 text-sm font-medium text-zinc-100 hover:text-white transition-colors inline-flex items-center justify-center gap-2 text-center whitespace-normal sm:whitespace-nowrap shrink-0"
                 >
-                  <Mic className="w-4 h-4 text-[#FF6B00]" />
+                  <Mic className="w-4 h-4 text-[#FF6B00] shrink-0" />
                   <span>{t('hero.cta.secondary')}</span>
                 </a>
               </motion.div>
@@ -140,15 +141,15 @@ function SayyerShowcase() {
       </main>
 
       {/* Quiet Glassmorphic Footer */}
-      <footer className="relative z-10 border-t border-white/[0.1] py-8 px-6 bg-[#08090D]/80 backdrop-blur-xl">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+      <footer className="relative z-10 border-t border-white/[0.1] py-8 px-4 sm:px-6 bg-[#08090D]/80 backdrop-blur-xl">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-zinc-400 text-center md:text-start">
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
             <span className="text-sm font-bold text-white">{t('brand.name')}</span>
             <span aria-hidden="true">·</span>
             <span>{t('footer.note')}</span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-5">
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
             <a
               href={SAYYER_DASHBOARD_URL}
               target="_blank"

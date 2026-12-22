@@ -41,7 +41,7 @@ export const CommerceBento: React.FC<CommerceBentoProps> = ({
   return (
     <section
       id="modules"
-      className="scroll-mt-16 relative py-28 bg-[#F4F5F8] text-[#111216] overflow-hidden"
+      className="scroll-mt-16 relative py-16 sm:py-24 lg:py-28 bg-[#F4F5F8] text-[#111216] overflow-hidden"
     >
       {/* Soft Warm Ambient Wash (Comfortable on Eyes, Zero Harsh White Glare) */}
       <div
@@ -53,7 +53,7 @@ export const CommerceBento: React.FC<CommerceBentoProps> = ({
         className="pointer-events-none absolute -bottom-24 -left-24 w-[520px] h-[420px] rounded-full bg-[radial-gradient(circle,rgba(15,23,42,0.04)_0%,transparent_70%)] blur-3xl"
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 space-y-12">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 space-y-10 sm:space-y-12">
         <motion.div
           initial={{ opacity: 0.01, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -72,10 +72,10 @@ export const CommerceBento: React.FC<CommerceBentoProps> = ({
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6">
           {COMMERCE_MODULES.map((mod, index) => {
             const isSelected = activeFocus === mod.id;
-            const colSpan = mod.spanWide ? 'md:col-span-7' : 'md:col-span-5';
+            const colSpan = mod.spanWide ? 'lg:col-span-7' : 'lg:col-span-5';
             const Icon = MODULE_ICONS[mod.id] || Package;
 
             return (
@@ -92,7 +92,7 @@ export const CommerceBento: React.FC<CommerceBentoProps> = ({
                   asButton
                   active={isSelected}
                   onClick={() => onSelectFocus(mod.id)}
-                  className="h-full p-7 sm:p-8 group"
+                  className="h-full p-5 sm:p-6 lg:p-8 group"
                 >
                   <div className="flex flex-col justify-between gap-6 h-full">
                     <div className="space-y-4">
@@ -221,7 +221,7 @@ export const CommerceBento: React.FC<CommerceBentoProps> = ({
                     {mod.id === 'offline_cloud' && (
                       <div
                         onClick={(e) => e.stopPropagation()}
-                        className="p-4 rounded-xl bg-[#F4F5F8] flex items-center justify-between gap-3"
+                        className="p-4 rounded-xl bg-[#F4F5F8] flex flex-wrap items-center justify-between gap-3"
                       >
                         <div className="flex items-center gap-2.5 text-xs">
                           {simOffline ? (

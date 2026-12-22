@@ -41,7 +41,7 @@ function SayyerShowcase() {
       {/* Living Mouse- & Scroll-Reactive Luminous Backdrop */}
       <InteractiveBackdrop />
 
-      <Navbar onOpenCommand={() => setIsCommandOpen(true)} />
+      <Navbar />
 
       <main className="relative z-10 flex-1 w-full">
         {/* Band 1 (Dark Atmospheric): Hero + Kinetic Warehouse-Cloud-Voice AI Flow Diagram */}

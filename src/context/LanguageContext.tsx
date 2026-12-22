@@ -1,6 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-
-export type Language = 'en' | 'ar';
+import { Language } from '../types';
 
 interface LanguageContextType {
   lang: Language;
@@ -11,218 +10,236 @@ interface LanguageContextType {
 
 const translations: Record<Language, Record<string, string>> = {
   en: {
-    // Brand & Header
-    'brand.name': 'VITO BYTE STUDIO',
-    'brand.tagline': 'Autonomous Multi-Agent AI Coding Platform',
-    'nav.warRoom': 'Agent War Room',
-    'nav.codeStudio': 'Code Studio & Preview',
-    'nav.threeD': '3D Cyber Core',
-    'nav.byoi': 'Cloudflare & GitHub (BYOI)',
-    'nav.export': 'Local Edition',
-    'nav.newProject': '+ New Build',
-    
-    // Hero & 3D Core
-    'hero.badge': 'MULTI-AGENT SWARM · OPENCODE COMPATIBLE',
-    'hero.title': 'Autonomous AI Agents that Code, Review & Deploy Together',
-    'hero.desc': 'Deploy a specialized team of autonomous AI software engineers. Connect your GitHub and Cloudflare accounts for sovereign deployments, or export the entire platform to run locally with OpenCode models.',
-    'hero.cta.start': 'Deploy Coding Swarm',
-    'hero.cta.preview': 'Inspect Live Preview',
-    'hero.cta.byoi': 'Connect Infrastructure',
-    'hero.input.placeholder': 'Describe what you want to build (e.g. Next.js SaaS with Auth, Trading Dashboard, CRM API)...',
-    
-    // 3D HUD
-    'three.hud.title': 'Cybernetic Agent Nexus',
-    'three.hud.speed': 'Orbit Rotation',
-    'three.hud.wireframe': 'Wireframe Mode',
-    'three.hud.particles': 'Quantum Stream',
-    'three.hud.reset': 'Reset View',
-    'three.hud.hide': 'Hide 3D HUD',
-    'three.hud.show': 'Show 3D HUD',
-    
-    // Agents
-    'agent.architect': 'Lead System Architect',
-    'agent.architect.desc': 'Analyzes system constraints, breaks down features, and plans file hierarchy.',
-    'agent.frontend': 'UI & Spatial Engineer',
-    'agent.frontend.desc': 'Crafts responsive interfaces, interactive components, and high-fidelity visuals.',
-    'agent.backend': 'Systems & Logic Engineer',
-    'agent.backend.desc': 'Builds server endpoints, API contracts, database schemas, and state pipelines.',
-    'agent.qa': 'QA & Security Sentinel',
-    'agent.qa.desc': 'Performs static analysis, fixes runtime flaws, and verifies syntax integrity.',
-    
-    // War Room
-    'warroom.title': 'Agent War Room',
-    'warroom.subtitle': 'Autonomous collaboration stream and live reasoning matrix',
-    'warroom.activeAgents': 'Active Agents in Swarm',
-    'warroom.kanban': 'Live Build Pipeline',
-    'warroom.kanban.backlog': 'Planned',
-    'warroom.kanban.in_progress': 'In Coding',
-    'warroom.kanban.review': 'QA Verification',
-    'warroom.kanban.done': 'Completed',
-    'warroom.thinking': 'Reasoning & Synthesis',
-    'warroom.send': 'Transmit Directive',
-    'warroom.status.ready': 'Agents Synchronized & Ready',
-    'warroom.status.busy': 'Swarm Executing Tasks...',
-    
-    // Code Studio
-    'code.title': 'Workspace Explorer & Live Sandbox',
-    'code.files': 'Project Files',
-    'code.copy': 'Copy Code',
-    'code.copied': 'Copied to Clipboard!',
-    'code.downloadFile': 'Download File',
-    'code.preview': 'Interactive Sandbox',
-    'code.refresh': 'Hot Reload',
-    'code.pushGithub': 'Push to GitHub',
-    'code.deployCloudflare': 'Deploy to Cloudflare',
-    'code.empty': 'Select a file from the project explorer to inspect code.',
-    
-    // BYOI Modal
-    'byoi.title': 'Bring Your Own Infrastructure (BYOI)',
-    'byoi.desc': 'Connect your personal GitHub and Cloudflare accounts for zero-trust, sovereign deployments.',
-    'byoi.github.heading': 'GitHub Repository Sync',
-    'byoi.github.token': 'GitHub Personal Access Token (PAT)',
-    'byoi.github.username': 'GitHub Username / Org',
-    'byoi.github.repo': 'Target Repository Name',
-    'byoi.cloudflare.heading': 'Cloudflare Pages / Workers Deploy',
-    'byoi.cloudflare.token': 'Cloudflare API Token',
-    'byoi.cloudflare.account': 'Account ID',
-    'byoi.cloudflare.project': 'Project / Worker Name',
-    'byoi.model.heading': 'OpenCode & AI Engine Selection',
-    'byoi.model.select': 'Inference Backend',
-    'byoi.model.ollama': 'Local Ollama Endpoint (Offline / Unlimited)',
-    'byoi.save': 'Save & Test Credentials',
-    'byoi.saved': 'Credentials Encrypted & Stored Locally',
-    
-    // Local Export Modal
-    'export.title': 'VITO BYTE STUDIO — Local Self-Hosted Edition',
-    'export.desc': 'Download and run the entire multi-agent platform on your personal machine or private server with unlimited OpenCode or Ollama models.',
-    'export.feature1': 'Includes Dockerfile & docker-compose.yml for one-command launch',
-    'export.feature2': 'Full compatibility with local Ollama (DeepSeek-Coder, Qwen2.5-Coder)',
-    'export.feature3': 'Zero telemetry, 100% offline private execution',
-    'export.download': 'Download Local Package (.ZIP)',
-    'export.command': 'Run in your terminal:',
-    
-    // Workspaces
-    'workspace.title': 'Developer Workspaces',
-    'workspace.switch': 'Switch Workspace',
-    'workspace.current': 'Current Workspace',
-    'workspace.multiTenant': 'Multi-Tenant Isolated Storage',
+    'brand.name': 'Sayyer',
+    'nav.modules': 'Capabilities',
+    'nav.ai': 'AI Agent',
+    'nav.why': 'Why Sayyer',
+    'nav.about': 'About & Contact',
+    'nav.cta': 'Free Dashboard',
+
+    'hero.kicker': 'VITO BYTE STUDIO · AS2 Team · Year-End Free Access Until January 10',
+    'hero.title': 'Complete Peace of Mind for Wholesalers, Warehouses & Distributors',
+    'hero.desc':
+      'Sayyer brings inventory, sales, purchases, invoices, and daily/monthly analytics into one place. Work offline locally for 3 days, sync to the cloud remotely, and let our dialect-fluent AI agent record approved operations—250 daily messages with sensitive data strictly isolated.',
+    'hero.cta.primary': 'Try Sayyer Free Until Jan 10',
+    'hero.cta.secondary': 'Test AI Agent',
+    'hero.offerLine': 'Year-End Offer · Unlimited full access to Sayyer Dashboard free until Jan 10',
+
+    'three.label': 'System Architecture',
+    'three.title': 'Sayyer Commerce & AI Core',
+    'three.node.overview': 'Full View',
+    'three.node.inventory': 'Inventory',
+    'three.node.analytics': 'Analytics',
+    'three.node.offline_cloud': '3d Offline/Cloud',
+    'three.node.ai_agent': 'AI Agent',
+    'three.dock.rotate': 'Auto Orbit',
+    'three.dock.wireframe': 'Wireframe',
+    'three.dock.explode': 'Explode Layers',
+    'three.dock.reset': 'Reset',
+    'three.dock.hide': 'Hide Controls',
+    'three.dock.show': 'Show Controls',
+
+    'modules.kicker': '01. Built for Wholesale Peace of Mind',
+    'modules.title': 'Organize Stock, Invoices & Remote Operations Without Friction',
+    'modules.desc':
+      'Designed specifically for wholesale merchants, warehouses, and distributors across every product category—built by the AS2 Team at VITO BYTE STUDIO.',
+
+    'ai.kicker': '02. Interactive AI Operations Agent & Security Guardrail',
+    'ai.title': 'Speak Your Language. Confirm Explicitly. Keep Sensitive Data Isolated.',
+    'ai.desc':
+      'Test real merchant scenarios below—including a natural voice dialect invoice, monthly comparison, and a live probe showing how sensitive owner records stay locked away from the AI.',
+    'ai.quotaLabel': 'Daily Renewable Quota',
+    'ai.quotaReset': 'Reset Counter',
+    'ai.runBtn': 'Run Agent Preview',
+    'ai.approveBtn': 'Explicitly Confirm & Record',
+    'ai.cancelBtn': 'Cancel Draft',
+    'ai.customPh': 'Type a custom order or test prompt (e.g. Record 20 boxes for Amine)...',
+    'ai.customSend': 'Test Prompt',
+    'ai.voiceBadge': 'Voice Message',
+    'ai.blockedStatus': 'ISOLATION SHIELD ACTIVE',
+    'ai.awaitingStatus': 'EXPLICIT APPROVAL REQUIRED',
+    'ai.confirmedStatus': 'CONFIRMED & LOGGED',
+    'ai.safeStatus': 'SAFE ANALYTICAL READ',
+
+    'proof.kicker': '03. Proven Merchant Advantage',
+    'proof.title': 'Resilience When Offline, Clarity When Remote, Control at Every Step',
+    'proof.col.criterion': 'Operational Dimension',
+    'proof.col.legacy': 'Conventional Tools & Cloud-Only Apps',
+    'proof.col.sayyer': 'Sayyer (AS2 · VITO BYTE STUDIO)',
+
+    'offer.kicker': 'Year-End Launch Offer · Limited Time',
+    'offer.title': 'Unlimited Free Access to the Full Sayyer Dashboard Until January 10',
+    'offer.desc':
+      'Onboard your wholesale store, warehouse stock, and invoices today at zero cost with full access to every dashboard feature and 250 daily AI messages until January 10.',
+    'offer.cta': 'Open Sayyer Dashboard Free',
+    'offer.whatsapp': 'WhatsApp Team (0777845635)',
+
+    'about.kicker': '04. Who We Are & Direct Contact',
+    'about.title': 'Engineered by AS2 Team at VITO BYTE STUDIO',
+    'about.story':
+      'Led by Director Mohamed Zineddine Amara, VITO BYTE STUDIO builds dependable software tailored to real commercial workflows. Our AS2 engineering team created Sayyer to replace operational anxiety with organized inventory, invoice clarity, offline continuity, and safe AI assistance.',
+    'about.directorLabel': 'Studio Director',
+    'about.directorName': 'Mohamed Zineddine Amara',
+    'about.teamLabel': 'Product Engineering Team',
+    'about.teamName': 'AS2 Team · VITO BYTE STUDIO',
+    'about.targetLabel': 'Built Specifically For',
+    'about.targetValue': 'Wholesalers · Warehouses · Distributors (All Product Lines)',
+
+    'contact.whatsappTitle': 'Official WhatsApp & Direct Call',
+    'contact.whatsappSub': 'Instant onboarding, dashboard activation & wholesale guidance',
+    'contact.igTitle': 'Official Instagram',
+    'contact.igSub': 'Product updates, AS2 releases & VITO BYTE STUDIO news',
+    'contact.call': 'Call Now',
+    'contact.whatsapp': 'WhatsApp',
+    'contact.copy': 'Copy',
+    'contact.copied': 'Copied',
+    'contact.visitIg': 'Open Instagram',
+    'contact.form.title': 'Send a Direct Inquiry to the Team',
+    'contact.form.desc': 'Prepare your store details and send them straight to WhatsApp 0777845635 in one click.',
+    'contact.form.name': 'Your Name',
+    'contact.form.namePh': 'e.g. Mohamed Benali',
+    'contact.form.business': 'Activity Type',
+    'contact.form.businessPh': 'e.g. Food Wholesale, Warehouse, Regional Distributor',
+    'contact.form.phone': 'Phone Number',
+    'contact.form.phonePh': '07XX XX XX XX',
+    'contact.form.submit': 'Prepare WhatsApp Message',
+    'contact.form.errorName': 'Please enter your name.',
+    'contact.form.errorPhone': 'Please enter a valid phone number (at least 8 digits).',
+    'contact.form.successTitle': 'Inquiry Ready to Send',
+    'contact.form.successDesc': 'Click below to open WhatsApp directly with our team or launch Sayyer Dashboard right away.',
+    'contact.form.reset': 'Edit Details',
+
+    'cmd.placeholder': 'Jump to section, open dashboard, switch language, or copy 0777845635...',
+    'cmd.noResults': 'No matching actions found.',
+    'cmd.esc': 'ESC to close',
+
+    'footer.note': 'Sayyer by AS2 Team · VITO BYTE STUDIO · Directed by Mohamed Zineddine Amara',
   },
   ar: {
-    // Brand & Header
-    'brand.name': 'فيتو بايت ستوديو',
-    'brand.tagline': 'منصة وكلاء الذكاء الاصطناعي البرمجية المتكاملة',
-    'nav.warRoom': 'غرفة عمليات الوكلاء',
-    'nav.codeStudio': 'محرر الكود والمعاينة',
-    'nav.threeD': 'النواة ثلاثية الأبعاد',
-    'nav.byoi': 'ربط كلودفلاير و ڨيت هاب',
-    'nav.export': 'النسخة المحلية',
-    'nav.newProject': '+ مشروع جديد',
-    
-    // Hero & 3D Core
-    'hero.badge': 'فريق وكلاء برمجي متكامل · متوافق مع نماذج أوبن كود',
-    'hero.title': 'وكلاء ذكاء اصطناعي يبرمجون، يراجعون، وينشرون معاً بتكامل تام',
-    'hero.desc': 'أطلق فريقاً متخصصاً من مهندسي البرمجيات المستقلين. اربط حساباتك في كلودفلاير و ڨيت هاب للنشر المباشر على خوادمك، أو حمّل المنصة بالكامل لتشغيلها محلياً وبشكل غير محدود عبر نماذج أوبن كود.',
-    'hero.cta.start': 'تشغيل فريق الوكلاء',
-    'hero.cta.preview': 'معاينة التطبيق المباشر',
-    'hero.cta.byoi': 'ربط بنيتك التحتية',
-    'hero.input.placeholder': 'اكتب فكرة التطبيق التي تريد بناؤها (مثال: منصة تجارة إلكترونية، لوحة تحكم ذكية، بوت تداول، نظام إدارة)...',
-    
-    // 3D HUD
-    'three.hud.title': 'نواة الوكلاء السيبرانية',
-    'three.hud.speed': 'دوران المدار',
-    'three.hud.wireframe': 'النمط الشبكي 3D',
-    'three.hud.particles': 'تدفق الجسيمات',
-    'three.hud.reset': 'إعادة ضبط الكاميرا',
-    'three.hud.hide': 'إخفاء تحكم 3D',
-    'three.hud.show': 'إظهار تحكم 3D',
-    
-    // Agents
-    'agent.architect': 'مهندس المعمارية والأنظمة',
-    'agent.architect.desc': 'يحلل متطلبات المشروع، ويوزع المهام، ويحدد هيكلية المجلدات والملفات.',
-    'agent.frontend': 'مهندس الواجهات والتفاعل',
-    'agent.frontend.desc': 'يبني الواجهات التفاعلية العصرية ومكونات React مع تناغم فائق.',
-    'agent.backend': 'مهندس الأنظمة والمنطق',
-    'agent.backend.desc': 'يبرمج المنطق البرمجي، نقاط الاتصال API، ومخططات قواعد البيانات.',
-    'agent.qa': 'حارس الجودة والأمان البرمجي',
-    'agent.qa.desc': 'يفحص الكود البرمجي، ويكتشف الثغرات والأخطاء ويصلحها فورياً.',
-    
-    // War Room
-    'warroom.title': 'غرفة عمليات الوكلاء',
-    'warroom.subtitle': 'بث التفكير التعاوني المباشر ومصفوفة توزيع المهام',
-    'warroom.activeAgents': 'الوكلاء النشطون في الفريق',
-    'warroom.kanban': 'لوحة تتبع مراحل البرمجة',
-    'warroom.kanban.backlog': 'المخطط لها',
-    'warroom.kanban.in_progress': 'قيد البرمجة',
-    'warroom.kanban.review': 'فحص الجودة',
-    'warroom.kanban.done': 'مكتملة بنجاح',
-    'warroom.thinking': 'التفكير البرمجي وبناء الكود',
-    'warroom.send': 'إرسال توجيه للوكلاء',
-    'warroom.status.ready': 'فريق الوكلاء متزامن وجاهز',
-    'warroom.status.busy': 'الفريق ينفذ المهام البرمجية...',
-    
-    // Code Studio
-    'code.title': 'مستكشف الملفات والمعاينة الحية',
-    'code.files': 'ملفات المشروع',
-    'code.copy': 'نسخ الكود',
-    'code.copied': 'تم النسخ بنجاح!',
-    'code.downloadFile': 'تحميل الملف',
-    'code.preview': 'المعاينة التفاعلية الحية',
-    'code.refresh': 'تحديث المعاينة',
-    'code.pushGithub': 'رفع إلى ڨيت هاب (GitHub)',
-    'code.deployCloudflare': 'نشر على كلودفلاير (Cloudflare)',
-    'code.empty': 'اختر ملفاً من شجرة الملفات لمعاينة وتعديل الكود.',
-    
-    // BYOI Modal
-    'byoi.title': 'ربط بنيتك التحتية السحابية (BYOI)',
-    'byoi.desc': 'اربط حساباتك الخاصة في ڨيت هاب وكلودفلاير لنشر تطبيقاتك والتحكم فيها بسيادة وأمان تام.',
-    'byoi.github.heading': 'مزامنة مستودع ڨيت هاب (GitHub)',
-    'byoi.github.token': 'رمز الوصول الشخصي (GitHub PAT)',
-    'byoi.github.username': 'اسم المستخدم أو المنظمة',
-    'byoi.github.repo': 'اسم المستودع الهدف',
-    'byoi.cloudflare.heading': 'نشر كلودفلاير (Cloudflare Pages/Workers)',
-    'byoi.cloudflare.token': 'رمز API كلودفلاير (API Token)',
-    'byoi.cloudflare.account': 'معرف الحساب (Account ID)',
-    'byoi.cloudflare.project': 'اسم المشروع في Pages أو Worker',
-    'byoi.model.heading': 'اختيار محرك نماذج أوبن كود (OpenCode)',
-    'byoi.model.select': 'محرك المعالجة والاستدلال',
-    'byoi.model.ollama': 'رابط Ollama المحلي (مجاني وغير محدود بلا إنترنت)',
-    'byoi.save': 'حفظ واختبار الاتصال',
-    'byoi.saved': 'تم تشفير وحفظ البيانات في متصفحك بأمان',
-    
-    // Local Export Modal
-    'export.title': 'فيتو بايت ستوديو — النسخة المحلية المستقلة',
-    'export.desc': 'حمّل المنصة بالكامل وشغلها على حاسوبك الشخصي أو سيرفرك الخاص بلا حدود وباستخدام نماذج أوبن كود أو Ollama محلياً.',
-    'export.feature1': 'تتضمن ملف Dockerfile و docker-compose.yml لتشغيل فوري بنقرة واحدة',
-    'export.feature2': 'توافق كامل مع نماذج Ollama المحلية (DeepSeek-Coder، Qwen2.5-Coder)',
-    'export.feature3': 'خصوصية 100% وبدون أي اتصال خارجي عند الرغبة',
-    'export.download': 'تحميل الحزمة المحلية (.ZIP)',
-    'export.command': 'أمر التشغيل في الطرفية (Terminal):',
-    
-    // Workspaces
-    'workspace.title': 'مساحات عمل المطورين',
-    'workspace.switch': 'تبديل مساحة العمل',
-    'workspace.current': 'مساحة العمل الحالية',
-    'workspace.multiTenant': 'عزل تخزين البيانات لكل مستخدم',
-  }
+    'brand.name': 'سيّر · Sayyer',
+    'nav.modules': 'القدرات',
+    'nav.ai': 'الوكيل الذكي',
+    'nav.why': 'لماذا سيّر',
+    'nav.about': 'من نحن وتواصل',
+    'nav.cta': 'جرّب الداشبورد',
+
+    'hero.kicker': 'VITO BYTE STUDIO · فريق AS2 · عرض نهاية السنة مجاناً حتى 10 جانفي',
+    'hero.title': 'نظّم تجارتك ومستودعك بالكامل واكسب راحة التاجر الحقيقية',
+    'hero.desc':
+      'منصة سيّر من تطوير فريق AS2 في VITO BYTE STUDIO تجمع مخزونك ومبيعاتك ومشترياتك وفواتيرك وتحليلاتك اليومية والشهرية في مكان واحد. تعمل محلياً 3 أيام وسحابياً عن بُعد، مع وكيل ذكاء اصطناعي يفهم رسائلك الصوتية بلغتك ويمنحك 250 رسالة يومياً مع عزل تام للبيانات الحساسة.',
+    'hero.cta.primary': 'افتح داشبورد سيّر مجاناً حتى 10 جانفي',
+    'hero.cta.secondary': 'جرّب الوكيل الذكي',
+    'hero.offerLine': 'عرض نهاية السنة · وصول كامل بلا حدود إلى لوحة تحكم سيّر مجاناً إلى غاية 10 جانفي',
+
+    'three.label': 'الهيكل التفاعلي للمنصة',
+    'three.title': 'نواة سيّر الهجينة والذكية',
+    'three.node.overview': 'نظرة شاملة',
+    'three.node.inventory': 'المخزون والفواتير',
+    'three.node.analytics': 'المقارنات',
+    'three.node.offline_cloud': 'محلي 3 أيام / سحابي',
+    'three.node.ai_agent': 'الوكيل الذكي',
+    'three.dock.rotate': 'دوران تلقائي',
+    'three.dock.wireframe': 'الشبكة الهندسية',
+    'three.dock.explode': 'تفكيك الطبقات',
+    'three.dock.reset': 'إعادة ضبط',
+    'three.dock.hide': 'إخفاء التحكم',
+    'three.dock.show': 'إظهار التحكم',
+
+    'modules.kicker': '01. مصممة لتجار الجملة والمستودعات والموزعين',
+    'modules.title': 'تسهيل، تنظيم، وحفظ تجارتك أياً كانت منتجاتك',
+    'modules.desc':
+      'كل ما يحتاجه تاجر الجملة وصاحب المستودع والموزّع لمتابعة البضائع والفواتير يومياً وشهرياً براحة بال كاملة ودون تعقيد.',
+
+    'ai.kicker': '02. عرض حي تفاعلي للوكيل الذكي وحدود الأمان',
+    'ai.title': 'أرسل رسالة صوتية بلغتك. أكّد العملية بصراحة. واحفظ بياناتك الحساسة معزولة.',
+    'ai.desc':
+      'اختبر بنفسك كيف يفهم وكيل سيّر رسالتك الصوتية أو النصية، ويجهّز الفواتير دون تسجيل أي شيء إلا بعد طلب صريح منك، مع عزل صارم للبيانات المتقدمة والحساسة و250 رسالة تتجدد يومياً.',
+    'ai.quotaLabel': 'الرصيد اليومي المتجدد',
+    'ai.quotaReset': 'تحديث الرصيد',
+    'ai.runBtn': 'تشغيل المعاينة',
+    'ai.approveBtn': 'تأكيد صريح وتسجيل العملية',
+    'ai.cancelBtn': 'إلغاء المسودة',
+    'ai.customPh': 'اكتب أمراً تجريبياً (مثال: سجل فاتورة 20 كرتون لعميل...) أو اختبر طلب بيانات حساسة',
+    'ai.customSend': 'اختبار الأمر',
+    'ai.voiceBadge': 'رسالة صوتية',
+    'ai.blockedStatus': 'حاجز العزل مفعّل · محجوب',
+    'ai.awaitingStatus': 'بانتظار تأكيدك الصريح',
+    'ai.confirmedStatus': 'تم الاعتماد والتسجيل',
+    'ai.safeStatus': 'قراءة تحليلية آمنة',
+
+    'proof.kicker': '03. الأثر التشغيلي والأمان',
+    'proof.title': 'استمرارية محلية لـ 3 أيام ومراقبة سحابية عن بُعد في أي وقت',
+    'proof.col.criterion': 'محور التشغيل والأمان',
+    'proof.col.legacy': 'الدفاتر التقليدية والأنظمة المقيدة',
+    'proof.col.sayyer': 'منصة سيّر (AS2 · VITO BYTE STUDIO)',
+
+    'offer.kicker': 'عرض نهاية السنة الحصري · حتى 10 جانفي',
+    'offer.title': 'وصول كامل ومجاني تماماً بلا حدود إلى داشبورد سيّر إلى غاية 10 جانفي',
+    'offer.desc':
+      'ابدأ الآن تنظيم مخزونك وفواتيرك ومبيعاتك واستفد من كامل خصائص لوحة التحكم و250 رسالة ذكاء اصطناعي يومياً مجاناً طيلة عرض نهاية السنة.',
+    'offer.cta': 'الدخول إلى داشبورد سيّر الآن',
+    'offer.whatsapp': 'تواصل واتساب (0777845635)',
+
+    'about.kicker': '04. من نحن والتواصل المباشر',
+    'about.title': 'من تطوير فريق AS2 في شركة VITO BYTE STUDIO',
+    'about.story':
+      'بإدارة الأستاذ محمد زين الدين عمارة، تركز شركة VITO BYTE STUDIO على بناء أنظمة تجارية عملية تمنح التاجر السيطرة الكاملة وراحة البال. وقد طوّر فريق AS2 منصة سيّر لتجمع بين العمل المحلي لمدة 3 أيام والمزامنة السحابية ووكيل الذكاء الاصطناعي الآمن.',
+    'about.directorLabel': 'المدير العام',
+    'about.directorName': 'محمد زين الدين عمارة',
+    'about.teamLabel': 'الفريق المطوّر للمنصة',
+    'about.teamName': 'فريق AS2 · VITO BYTE STUDIO',
+    'about.targetLabel': 'الفئة المستهدفة',
+    'about.targetValue': 'تجار الجملة · المستودعات · الموزعون (جميع المنتجات)',
+
+    'contact.whatsappTitle': 'واتساب والاتصال المباشر الرسمي',
+    'contact.whatsappSub': 'للاستفسار، طلب التفعيل، ومرافقة فريق AS2 لتجارتك',
+    'contact.igTitle': 'الحساب الرسمي على إنستغرام',
+    'contact.igSub': 'تابع جديد سيّر وإصدارات فريق AS2 و VITO BYTE STUDIO',
+    'contact.call': 'اتصال مباشر',
+    'contact.whatsapp': 'مراسلة واتساب',
+    'contact.copy': 'نسخ الرقم',
+    'contact.copied': 'تم النسخ',
+    'contact.visitIg': 'فتح إنستغرام',
+    'contact.form.title': 'أرسل بيانات نشاطك مباشرة عبر واتساب',
+    'contact.form.desc': 'املأ بياناتك وسنجهّز لك رسالة جاهزة للإرسال فوراً إلى رقمنا الرسمي 0777845635.',
+    'contact.form.name': 'الاسم الكامل',
+    'contact.form.namePh': 'مثال: كريم بن علي',
+    'contact.form.business': 'نوع النشاط',
+    'contact.form.businessPh': 'مثال: تاجر جملة، مستودع مواد غذائية، موزّع',
+    'contact.form.phone': 'رقم الهاتف',
+    'contact.form.phonePh': '07XX XX XX XX',
+    'contact.form.submit': 'تجهيز رسالة الواتساب',
+    'contact.form.errorName': 'يرجى إدخال اسمك الكامل.',
+    'contact.form.errorPhone': 'يرجى إدخال رقم هاتف صحيح (8 أرقام على الأقل).',
+    'contact.form.successTitle': 'رسالتك جاهزة للإرسال الفوري',
+    'contact.form.successDesc': 'اضغط على زر واتساب أدناه لإرسال التفاصيل مباشرة، أو افتح داشبورد سيّر الآن مجاناً.',
+    'contact.form.reset': 'تعديل البيانات',
+
+    'cmd.placeholder': 'انتقل إلى قسم، افتح الداشبورد، بدّل اللغة، أو انسخ 0777845635...',
+    'cmd.noResults': 'لا توجد نتائج مطابقة.',
+    'cmd.esc': 'ESC للإغلاق',
+
+    'footer.note': 'منصة سيّر من تطوير فريق AS2 · VITO BYTE STUDIO · بإدارة محمد زين الدين عمارة',
+  },
 };
 
 const LanguageContext = createContext<LanguageContextType>({
-  lang: 'en',
+  lang: 'ar',
   setLang: () => {},
   t: (key) => key,
-  isRTL: false,
+  isRTL: true,
 });
 
 export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [lang, setLang] = useState<Language>(() => {
-    const saved = localStorage.getItem('vitobyte_lang');
-    return (saved === 'ar' || saved === 'en') ? saved : 'en';
+    const saved = localStorage.getItem('sayyer_lang');
+    return saved === 'en' || saved === 'ar' ? saved : 'ar';
   });
 
   const isRTL = lang === 'ar';
 
   useEffect(() => {
-    localStorage.setItem('vitobyte_lang', lang);
+    localStorage.setItem('sayyer_lang', lang);
     document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
     document.documentElement.lang = lang;
     if (isRTL) {

@@ -1,4 +1,4 @@
-name: Deploy VITO BYTE STUDIO to Cloudflare (Worker & Pages)
+name: Deploy Sayyer Showcase to Cloudflare Pages
 
 on:
   push:
@@ -10,9 +10,9 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    name: Build & Deploy to Cloudflare Workers & Pages
+    name: Build & Deploy to Cloudflare Pages (sayyer-guide)
     permissions:
-      contents: write
+      contents: read
       deployments: write
 
     steps:
@@ -27,35 +27,14 @@ jobs:
       - name: Install Dependencies
         run: npm install --legacy-peer-deps
 
-      - name: Build Application
+      - name: Build Static Site
         run: npm run build
 
-      - name: Deploy to Cloudflare & Capture Status
-        id: deploy_cf
+      - name: Deploy to Cloudflare Pages (sayyer-guide)
         run: |
           CF_ACCOUNT="${{ secrets.CF_ACCOUNT_ID || 'c963e813a0e1a05274746e27c054d782' }}"
           export CLOUDFLARE_ACCOUNT_ID="$CF_ACCOUNT"
           export CLOUDFLARE_API_TOKEN="${{ secrets.CF_API_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}"
 
-          echo "Using Cloudflare Account ID: $CLOUDFLARE_ACCOUNT_ID"
-
-          {
-            echo "==== 1. Deploying Frontend to Cloudflare Pages (vito-agent) ===="
-            npx --yes wrangler pages project create vito-agent --production-branch=main 2>&1 || true
-            npx --yes wrangler pages deploy dist --project-name=vito-agent --branch=main --commit-dirty=true 2>&1
-
-            echo ""
-            echo "==== 2. Deploying Backend to Cloudflare Workers (vito-agent) ===="
-            npx --yes wrangler deploy 2>&1
-          } > deploy-output.txt 2>&1 || true
-
-          cat deploy-output.txt
-
-      - name: Commit Diagnostics Log
-        if: always()
-        run: |
-          git config user.name "DeployBot"
-          git config user.email "bot@vitobyte.studio"
-          git add deploy-output.txt
-          git commit -m "chore: deployment status report [skip ci]" || true
-          git push origin main || true
+          npx --yes wrangler pages project create sayyer-guide --production-branch=main || true
+          npx --yes wrangler pages deploy dist --project-name=sayyer-guide --branch=main --commit-dirty=true

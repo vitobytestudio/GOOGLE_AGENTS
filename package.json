@@ -4,15 +4,12 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx server.ts",
-    "start": "node server.ts",
+    "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
+    "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
-    "deploy:worker": "wrangler deploy",
-    "deploy:pages": "wrangler pages deploy dist --project-name=vito-agent",
-    "deploy:all": "npm run build && wrangler deploy && wrangler pages deploy dist --project-name=vito-agent"
+    "deploy:pages": "npm run build && wrangler pages deploy dist --project-name=sayyer-guide"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

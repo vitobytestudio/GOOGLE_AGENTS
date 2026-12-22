@@ -1,108 +1,99 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
-import { Globe, GitBranch, Cloud, Layers, Plus, Server } from 'lucide-react';
+import { SAYYER_DASHBOARD_URL, STUDIO_LOGO_PATH } from '../data/sayyerData';
+import { Globe, ArrowUpRight } from 'lucide-react';
 
 interface NavbarProps {
-  onOpenByoi: () => void;
-  onOpenExport: () => void;
-  onNewProject: () => void;
-  activeSection: 'warroom' | 'code' | 'nexus';
-  setActiveSection: (sec: 'warroom' | 'code' | 'nexus') => void;
-  activeWorkspaceName: string;
+  onOpenCommand: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({
-  onOpenByoi,
-  onOpenExport,
-  onNewProject,
-  activeSection,
-  setActiveSection,
-  activeWorkspaceName,
-}) => {
-  const { lang, setLang, t, isRTL } = useLanguage();
+export const Navbar: React.FC<NavbarProps> = ({ onOpenCommand }) => {
+  const { lang, setLang, t } = useLanguage();
+  const [logoError, setLogoError] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 w-full bg-[#08080A]/90 backdrop-blur-md border-b border-white/10 px-6 py-3.5 flex items-center justify-between gap-8">
-      {/* Zone 1: Brand Wordmark (Single text element with orange dot) */}
-      <div className="flex items-center gap-3 shrink-0">
+    <header className="sticky top-0 z-40 w-full bg-[#060608]/75 backdrop-blur-2xl border-b border-white/[0.1] shadow-[0_8px_32px_rgba(0,0,0,0.45)]">
+      <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
+        {/* Zone 1: Single-line Brand Lockup with Attached VITO BYTE STUDIO Emblem */}
         <a
-          href="/"
-          className="text-lg font-extrabold tracking-tight text-white hover:text-[#FF8533] transition-colors flex items-center gap-2 whitespace-nowrap shrink-0"
+          href="#top"
+          className="inline-flex items-center gap-3 text-lg sm:text-xl font-bold tracking-tight text-white hover:text-[#FF6B00] transition-colors whitespace-nowrap shrink-0"
         >
-          <span className="w-2.5 h-2.5 rounded-full bg-[#FF6B00] shadow-[0_0_12px_#FF6B00]"></span>
+          {!logoError ? (
+            <img
+              src={STUDIO_LOGO_PATH}
+              alt="VITO BYTE STUDIO"
+              referrerPolicy="no-referrer"
+              onError={() => setLogoError(true)}
+              className="w-8 h-8 rounded-lg object-cover border border-white/15 shrink-0"
+            />
+          ) : (
+            <span className="w-8 h-8 rounded-lg bg-[#141418] border border-white/15 flex items-center justify-center text-xs font-mono text-[#FF6B00] shrink-0">
+              V
+            </span>
+          )}
           <span>{t('brand.name')}</span>
         </a>
-        <span className="hidden sm:inline-block text-[11px] font-mono px-2 py-0.5 rounded bg-white/5 border border-white/10 text-white/50">
-          STUDIO v2.5
-        </span>
-      </div>
 
-      {/* Zone 2: 4 Single-line Navigation Links */}
-      <nav className="hidden lg:flex items-center gap-6 text-xs font-mono font-medium text-white/60">
-        <button
-          onClick={() => setActiveSection('nexus')}
-          className={`hover:text-white transition-colors whitespace-nowrap shrink-0 pb-1 border-b-2 ${
-            activeSection === 'nexus' ? 'text-[#FF8533] border-[#FF6B00]' : 'border-transparent'
-          }`}
-        >
-          {t('nav.threeD')}
-        </button>
+        {/* Zone 2: 4 Single-line Navigation Links */}
+        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-400">
+          <a
+            href="#modules"
+            className="hover:text-white transition-colors whitespace-nowrap shrink-0"
+          >
+            {t('nav.modules')}
+          </a>
+          <a
+            href="#ai-agent"
+            className="hover:text-white transition-colors whitespace-nowrap shrink-0"
+          >
+            {t('nav.ai')}
+          </a>
+          <a
+            href="#why-sayyer"
+            className="hover:text-white transition-colors whitespace-nowrap shrink-0"
+          >
+            {t('nav.why')}
+          </a>
+          <a
+            href="#about-contact"
+            className="hover:text-white transition-colors whitespace-nowrap shrink-0"
+          >
+            {t('nav.about')}
+          </a>
+        </nav>
 
-        <button
-          onClick={() => setActiveSection('warroom')}
-          className={`hover:text-white transition-colors whitespace-nowrap shrink-0 pb-1 border-b-2 ${
-            activeSection === 'warroom' ? 'text-[#FF8533] border-[#FF6B00]' : 'border-transparent'
-          }`}
-        >
-          {t('nav.warRoom')}
-        </button>
+        {/* Zone 3: Language Switch, Command Palette & Primary Dashboard CTA */}
+        <div className="flex items-center gap-3 shrink-0">
+          <button
+            type="button"
+            onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
+            className="px-3 py-2 rounded-lg border border-white/10 hover:border-white/25 text-xs font-medium text-zinc-300 hover:text-white transition-colors flex items-center gap-1.5 whitespace-nowrap shrink-0 min-h-[40px]"
+            aria-label="Toggle language"
+          >
+            <Globe className="w-3.5 h-3.5 text-[#FF6B00]" />
+            <span>{lang === 'ar' ? 'EN' : 'العربية'}</span>
+          </button>
 
-        <button
-          onClick={() => setActiveSection('code')}
-          className={`hover:text-white transition-colors whitespace-nowrap shrink-0 pb-1 border-b-2 ${
-            activeSection === 'code' ? 'text-[#FF8533] border-[#FF6B00]' : 'border-transparent'
-          }`}
-        >
-          {t('nav.codeStudio')}
-        </button>
+          <button
+            type="button"
+            onClick={onOpenCommand}
+            className="hidden sm:inline-flex px-2.5 py-2 rounded-lg border border-white/10 hover:border-white/25 text-xs font-mono text-zinc-400 hover:text-white transition-colors whitespace-nowrap shrink-0 min-h-[40px] items-center"
+            title="Command Palette"
+          >
+            ⌘K
+          </button>
 
-        <button
-          onClick={onOpenByoi}
-          className="hover:text-white transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 text-white/70"
-        >
-          <Cloud className="w-3.5 h-3.5 text-[#FF6B00]" />
-          <span>{t('nav.byoi')}</span>
-        </button>
-
-        <button
-          onClick={onOpenExport}
-          className="hover:text-white transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 text-white/70"
-        >
-          <Server className="w-3.5 h-3.5 text-emerald-400" />
-          <span>{t('nav.export')}</span>
-        </button>
-      </nav>
-
-      {/* Zone 3: Primary Action & Utilities Lockup */}
-      <div className="flex items-center gap-3 shrink-0">
-        {/* Language Switcher */}
-        <button
-          onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
-          className="px-2.5 py-1.5 rounded-lg bg-black/60 hover:bg-white/10 border border-white/10 text-xs font-mono text-white/80 hover:text-white transition-colors flex items-center gap-1.5"
-          title="Switch Language / تبديل اللغة"
-        >
-          <Globe className="w-3.5 h-3.5 text-[#FF6B00]" />
-          <span>{lang === 'en' ? 'العربية' : 'English'}</span>
-        </button>
-
-        {/* New Build CTA */}
-        <button
-          onClick={onNewProject}
-          className="px-3.5 py-1.5 rounded-lg bg-[#FF6B00] hover:bg-[#FF8533] text-black font-bold text-xs font-mono transition-all flex items-center gap-1.5 shadow-md active:scale-95 whitespace-nowrap shrink-0"
-        >
-          <Plus className="w-3.5 h-3.5 stroke-[3]" />
-          <span>{t('nav.newProject')}</span>
-        </button>
+          <a
+            href={SAYYER_DASHBOARD_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-2 rounded-lg bg-[#FF6B00] hover:bg-[#FF8533] text-black font-semibold text-xs transition-colors whitespace-nowrap shrink-0 min-h-[40px] inline-flex items-center gap-1.5"
+          >
+            <span>{t('nav.cta')}</span>
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </a>
+        </div>
       </div>
     </header>
   );
